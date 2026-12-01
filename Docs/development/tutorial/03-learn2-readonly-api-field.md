@@ -34,7 +34,8 @@
 ## 1. 建立練習 worktree
 
 ```powershell
-cd F:\srs
+$repo = git rev-parse --show-toplevel
+Set-Location $repo
 git worktree add -b tutorial/learn2 ..\srs-tutorial-learn2 develop
 cd ..\srs-tutorial-learn2
 git status --short
@@ -265,9 +266,11 @@ feat(api): 在唯讀 config 增加 platform 欄位
 先離開練習目錄，回到主 repo：
 
 ```powershell
-cd F:\srs
-pwsh dev/remove-worktree.ps1 -Path F:\srs-tutorial-learn2 -DryRun
-pwsh dev/remove-worktree.ps1 -Path F:\srs-tutorial-learn2
+$repo = git rev-parse --show-toplevel
+$worktree = Join-Path (Split-Path $repo -Parent) "srs-tutorial-learn2"
+Set-Location $repo
+pwsh dev/remove-worktree.ps1 -Path $worktree -DryRun
+pwsh dev/remove-worktree.ps1 -Path $worktree
 git branch -d tutorial/learn2
 ```
 

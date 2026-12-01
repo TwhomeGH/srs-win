@@ -125,8 +125,10 @@ pwsh dev/srs-dev.ps1 -Stop
 VSCode 不是另一條建置路徑；它呼叫的是同一批 CMake target 與 `dev/` 腳本。先開**workspace 根目錄**：
 
 ```text
-File → Open Folder → F:\srs
+File → Open Folder → <repo root>
 ```
+
+`<repo root>` 以 `git rev-parse --show-toplevel` 取得。
 
 不要只開 `trunk/` 或 `.vscode/`，否則 `${workspaceFolder}` 與 task 路徑會不對。
 
@@ -330,9 +332,11 @@ missing from trunk/configure:
 練習完成後不要直接用 `git worktree remove --force` 丟掉整份目錄；它不會進回收站。先確認沒有未提交內容，再用 helper 送回收站：
 
 ```powershell
-cd F:\srs
-pwsh dev/remove-worktree.ps1 -Path F:\srs-tutorial-learn1 -DryRun
-pwsh dev/remove-worktree.ps1 -Path F:\srs-tutorial-learn1
+$repo = git rev-parse --show-toplevel
+$worktree = Join-Path (Split-Path $repo -Parent) "srs-tutorial-learn1"
+Set-Location $repo
+pwsh dev/remove-worktree.ps1 -Path $worktree -DryRun
+pwsh dev/remove-worktree.ps1 -Path $worktree
 git branch -d tutorial/learn1
 ```
 

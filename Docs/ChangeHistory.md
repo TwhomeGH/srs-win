@@ -2,6 +2,30 @@
 
 最新在最上。格式：`## YYYY.MM.DD HH:MM 一句話標題`，內文分「問題／根因／修改」。
 
+## 2026.12.02 01:10 教學文件移除本機絕對路徑
+
+**類型**: 文件 · **檔案**: `Docs/development/tutorial/README.md`, `Docs/development/tutorial/01-learn1-build-and-run.md`, `Docs/development/tutorial/03-learn2-readonly-api-field.md`
+
+### 問題
+
+教學文件直接寫死 `F:\srs` 與 `F:\srs-tutorial-learn1`／`learn2`，換機器、換磁碟或使用不同 worktree 位置時指令就不成立。
+
+### 根因
+
+建立教材時把作者當下的本機路徑當成範例；這些是環境細節，不是 SRS 的建置契約。
+
+### 修改
+
+- 清理 worktree 的範例改從 `git rev-parse --show-toplevel` 取得 repo root，再用 `Split-Path` 推導同層 worktree 路徑。
+- VSCode 的 Open Folder 改成 `<repo root>`，並註明由 `git rev-parse --show-toplevel` 取得。
+- Learn 2 建立 worktree 前先 `Set-Location` 到 repo root，不再依賴固定磁碟機。
+
+### 驗證
+
+- `Docs/development/tutorial/` 已無 `F:\srs`、`C:\Users`、`/Users/`、`/home/` 等硬編碼路徑。
+- 文件中的 PowerShell 範例仍可在 repo root 執行；worktree 路徑與原本的 `..\srs-tutorial-learn*` 慣例一致。
+- `dev/lint-docs.ps1` 待跑。
+
 ## 2026.11.27 15:27 釐清 API root 與 console 路徑
 
 **類型**: 路由／文件 · **檔案**: `trunk/src/app/srs_app_http_api.cpp`, `trunk/src/app/srs_app_http_api.hpp`, `trunk/src/app/srs_app_server.cpp`, `Docs/Web控制台.md`

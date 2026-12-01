@@ -40,9 +40,11 @@ cd ../srs-tutorial-learn1
 - 需要確認 `prune`／`repair` 的實際行為時，先查 [`git worktree` 官方文件與本機說明](../git-worktree.md#11-查證來源)。
 
 ```powershell
-cd F:\srs
-pwsh dev/remove-worktree.ps1 -Path F:\srs-tutorial-learn1 -DryRun
-pwsh dev/remove-worktree.ps1 -Path F:\srs-tutorial-learn1
+$repo = git rev-parse --show-toplevel
+$worktree = Join-Path (Split-Path $repo -Parent) "srs-tutorial-learn1"
+Set-Location $repo
+pwsh dev/remove-worktree.ps1 -Path $worktree -DryRun
+pwsh dev/remove-worktree.ps1 -Path $worktree
 git branch -d tutorial/learn1
 ```
 
